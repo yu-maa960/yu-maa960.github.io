@@ -2,22 +2,21 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial_scale=1">
-  <title>
-    {% if page.title and page.utl != "/" %}{{ page.title }} - {{ site.title }}{% else %}{{ site.title }}{% endif %}
-  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.url != "/" %}{{ page.title }} - {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
   <script type="text/x-mathjax-config">
     MathJax.Hub.Config({
       tex2jax: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']]
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']],
         processEscapes: true
       },
       CommonHTML: { linebreaks: { automatic: true } }
     });
   </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS_CHTML"></script>
+  <script defer src="[https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS_CHTML](https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS_CHTML)"></script>
 </head>
   
 <body>
