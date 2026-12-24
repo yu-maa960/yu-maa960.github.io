@@ -1,1 +1,32 @@
+---
+layout: default
+title: Notes
+toc: false
+---
 
+{% if site.notes.size > 0 %}
+<section class="index-section">
+  <ul class="note-list">
+    {% for item in site.notes %}
+    <li>
+      <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if site.code.size > 0 %}
+<section class="index-section">
+  <h2 class="section-label">Code</h2>
+  <ul class="note-list">
+    {% for item in site.code %}
+    <li>
+      <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
