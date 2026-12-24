@@ -1,1 +1,28 @@
+title: Notes
+lang: ja
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFW
+  syntax_highlighter: rouge
+  
+collections:
+  notes:
+    output: true
+    permalink: /notes/:name/
+  code:
+    output: true
+    permalink: /code/:name/
 
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+      toc: true
+  - scope:
+      path: ""
+      type: code
+    values:
+      layout: default
+      toc: true
