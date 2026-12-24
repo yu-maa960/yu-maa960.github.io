@@ -1,1 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial_scale=1">
+  <title>
+    {% if page.title and page.utl != "/" %}{{ page.title }} - {{ site.title }}{% else %}{{ site.title }}{% endif %}
+  </title>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      CommonHTML: { linebreaks: { automatic: true } }
+    });
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS_CHTML"></script>
+</head>
+  
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <a class="header-link" href="https://github.com/yu-maa960" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+  
+  <div class="container">
+    <main class="content">
+      {% if page.url != "/" and page.title %}
+      <div class="page-head">
+        <h1>{{ page.title }}</h1>
+        {% if page.summary %}
+        <p class="page-summary">{{ page.summary }}</p>
+        {% endif %}
+        {% if page.updated or page.repo %}
+        <div class="page-meta">
+          {% if page.updated %}<span>更新: {{ page.updated }}</span>{% endif %}
+          {% if page.repo %}<a class="repo-link" href="{{ page.repo }}" target="_blank" rel="noopener">リポジトリ ↗</a>{% endif %}
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
 
+      {% if page.toc %}
+      <nav class="toc-wrap" aria-label="目次" hidden>
+        <div class="toc-title">目次</div>
+        <ul id="toc"></ul>
+      </nav>
+      {% endif %}
+
+      {{ content }}
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const tocList = document.getElementById("toc");
+      const tocWrap = document.querySelector(".toc-wrap");
+      const headings = document.querySelectorAll("main.content h2, main.content h3");
+      if (tocList && tocWrap && headings.length >= 2) {
+        headings.forEach((h, i) => {
+          if (!h.id) h.id = `sec-${i}`;
+          const li = document.createElement("li");
+          li.className = h.tagName === "H3" ? "toc-h3" : "toc-h2";
+          const a = document.createElement("a");
+          a.href = `#${h.id}`;
+          a.textContent = h.textContent;
+          li.appendChild(a);
+          tocList.appendChild(li);
+        });
+        tocWrap.hidden = false;
+      }
+
+      document.querySelectorAll("div.highlighter-rouge").forEach((block) => {
+        const code = block.querySelector("code");
+        if (!code) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "copy-btn";
+        btn.textContent = "Copy";
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(code.innerText);
+            btn.textContent = "Copied";
+          } catch {
+            btn.textContent = "Failed";
+          }
+          setTimeout(() => { btn.textContent = "Copy"; }, 1400);
+        });
+        block.appendChild(btn);
+      });
+    });
+  </script>
+</body>
