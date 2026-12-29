@@ -283,3 +283,15 @@ body {
 .highlight .nb, .highlight .nc, .highlight .nf, .highlight .fm { color: #8250df; }
 .highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc { color: #0a3069; }
 .highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo, .highlight .kc { color: #0550ae; }
+
+
+/* ディスプレイ数式を横スクロールにする */
+mjx-container[display="true"],
+.MathJax_Display,
+.katex-display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 4px;
+}
